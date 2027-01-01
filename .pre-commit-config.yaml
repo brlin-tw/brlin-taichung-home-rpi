@@ -5,14 +5,14 @@
 # This file is based on The Common Pre-commit Framework Configuration Template
 # https://github.com/Lin-Buo-Ren/common-precommit-config-template
 #
-# Copyright 2021 林博仁(Buo-ren, Lin) <buo.ren.lin@gmail.com>
+# Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
 # SPDX-License-Identifier: CC-BY-SA-4.0
 
 repos:
   # Some out-of-the-box hooks for pre-commit
   # https://github.com/pre-commit/pre-commit-hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v3.3.0
+    rev: v5.0.0
     hooks:
       - id: check-added-large-files
       - id: check-case-conflict
@@ -22,7 +22,7 @@ repos:
       - id: check-vcs-permalinks
       - id: check-yaml
         args:
-          # Required for !vault ansible-vault YAML constructs
+          # Support Ansible Vault constructs
           - --unsafe
       - id: detect-aws-credentials
         args:
@@ -32,6 +32,13 @@ repos:
       - id: fix-byte-order-marker
       - id: mixed-line-ending
       - id: trailing-whitespace
+        exclude: |
+          (?ix)^(
+            LICENSES/.*
+
+            # Trailing whitespace exists for lines that aren't changed in the context
+            |.*\.patch
+          )$
         args:
           - --markdown-linebreak-ext=md
 
@@ -44,8 +51,8 @@ repos:
 
   # Check REUSE compliance
   # https://reuse.software/
-  - repo: https://github.com/fsfe/reuse-tool
-    rev: v4.0.3
+  - repo: https://codeberg.org/fsfe/reuse-tool
+    rev: v6.2.0
     hooks:
       - id: reuse
 

@@ -6,7 +6,7 @@
 # This file is based on The Common .gitignore Templates
 # https://github.com/the-common/gitignore-templates
 #
-# Copyright 2022 林博仁(Buo-ren, Lin) <buo.ren.lin@gmail.com>
+# Copyright 2022 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
 # SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Don't track regular Unix hidden files
@@ -38,8 +38,14 @@
 # https://reuse.software/
 !.reuse/
 
+# Do track AI Agents configuration files
+!.agents/
+
 # Do track GitLab CI configuration file
 !/.gitlab-ci.yml
+
+# Do track ShellCheck configuration file
+!/.shellcheckrc
 
 # Don't track common backup filename extensions
 *~
@@ -99,3 +105,6 @@
 
 # Do track configuration file of Ansible-lint
 !/.ansible-lint
+
+# Don't track unpacked product files
+/brlin-taichung-home-rpi-*/
