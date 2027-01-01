@@ -88,6 +88,11 @@
         insertafter: '^\[sshd\]$'
         line: backend = systemd
 
+    - name: Ensure snapd is installed
+      become: true
+      ansible.builtin.package:
+        name: snapd
+
     - name: Install client of the DHIS DDNS service
       become: true
       community.general.snap:
